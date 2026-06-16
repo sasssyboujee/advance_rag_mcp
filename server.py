@@ -1,10 +1,20 @@
 import os
+from dotenv import load_dotenv
+
+load_dotenv()
 import sys
 import asyncio
 from typing import List, Dict, Any
 from fastmcp import FastMCP, Context
+from llama_index.core import Settings
+from llama_index.llms.google_genai import GoogleGenAI
+from llama_index.embeddings.google_genai import GoogleGenAIEmbedding
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, VectorParams
+
+# Configure LlamaIndex to use Gemini via GoogleGenAI
+Settings.llm = GoogleGenAI(model="gemini-2.5-flash")
+Settings.embed_model = GoogleGenAIEmbedding(model_name="text-embedding-004")
 
 # 1. Initialize the High-Level FastMCP Server Hook
 mcp = FastMCP("Financial-RAG-Analyst")
@@ -21,7 +31,7 @@ try:
     if not client.collection_exists(COLLECTION_NAME):
         client.create_collection(
             collection_name=COLLECTION_NAME,
-            vectors_config=VectorParams(size=1536, distance=Distance.COSINE)
+            vectors_config=VectorParams(size=768, distance=Distance.COSINE)
         )
 except Exception as e:
     # Print to sys.stderr to avoid corrupting standard stdout JSON-RPC channel
