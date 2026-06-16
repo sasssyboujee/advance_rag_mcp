@@ -1,0 +1,14 @@
+[project]
+name = "advance-rag-mcp"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastmcp>=3.4.2",
+    "llama-index>=0.14.22",
+    "mcp[cli]>=1.27.2",
+    "pydantic>=2.13.4",
+    "qdrant-client>=1.18.0",
+    "ragas>=0.4.3",
+]
